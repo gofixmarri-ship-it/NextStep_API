@@ -1,0 +1,24 @@
+{
+  "name": "cyclefit/task-manager-api",
+  "description": "CycleFit Task Manager REST API backend built with Core PHP 8.2, PDO, MySQL, and JWT.",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "vlucas/phpdotenv": "^5.6",
+    "firebase/php-jwt": "^6.11"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "scripts": {
+    "serve": "php -S 127.0.0.1:8000 -t public",
+    "check": "php scripts/syntax-check.php"
+  },
+  "config": {
+    "audit": {
+      "block-insecure": false
+    }
+  }
+}

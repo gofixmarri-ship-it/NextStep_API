@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Protect backend-only project files when the full project is uploaded to htdocs.
+<FilesMatch "^(\.env|composer\.(json|lock)|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+RedirectMatch 403 ^/(app|config|database|docs|postman|routes|scripts|storage|vendor)(/.*)?$
+
+# InfinityFree's document root is htdocs, so forward API traffic into /public.
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L]

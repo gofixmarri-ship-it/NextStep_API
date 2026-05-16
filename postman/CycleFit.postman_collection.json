@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "CycleFit Task Manager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "refresh_token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/auth/register",
+        "body": { "mode": "raw", "raw": "{\"name\":\"Asha Rider\",\"email\":\"asha@example.com\",\"phone\":\"+919999999999\",\"password\":\"StrongPass123\"}" }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"login\":\"asha@example.com\",\"password\":\"StrongPass123\"}" }
+      }
+    },
+    {
+      "name": "Auth - Refresh",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/auth/refresh",
+        "body": { "mode": "raw", "raw": "{\"refresh_token\":\"{{refresh_token}}\"}" }
+      }
+    },
+    { "name": "User - Profile", "request": { "method": "GET", "url": "{{base_url}}/api/user/profile" } },
+    {
+      "name": "Health - Save Profile",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/health/profile",
+        "body": { "mode": "raw", "raw": "{\"gender\":\"female\",\"age\":29,\"height_cm\":164,\"weight_kg\":62,\"target_weight\":58,\"activity_level\":\"moderate\"}" }
+      }
+    },
+    { "name": "Health - Calculations", "request": { "method": "GET", "url": "{{base_url}}/api/health/calculations" } },
+    {
+      "name": "Tasks - Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/tasks/create",
+        "body": { "mode": "raw", "raw": "{\"title\":\"Morning cycling\",\"task_date\":\"2026-05-17\",\"task_time\":\"06:30:00\",\"reminder_time\":\"06:15:00\",\"repeat_type\":\"daily\",\"priority\":\"high\"}" }
+      }
+    },
+    { "name": "Tasks - List", "request": { "method": "GET", "url": "{{base_url}}/api/tasks/list" } },
+    { "name": "Reminders - List", "request": { "method": "GET", "url": "{{base_url}}/api/reminders/list" } },
+    { "name": "Cycling - Start", "request": { "method": "POST", "url": "{{base_url}}/api/cycling/start" } },
+    {
+      "name": "Cycling - Location",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/cycling/location",
+        "body": { "mode": "raw", "raw": "{\"ride_id\":1,\"latitude\":28.6139,\"longitude\":77.2090,\"speed\":18.4,\"altitude\":216}" }
+      }
+    },
+    {
+      "name": "Steps - Sync",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/steps/sync",
+        "body": { "mode": "raw", "raw": "{\"steps\":8500,\"recorded_date\":\"2026-05-17\"}" }
+      }
+    },
+    { "name": "Goals - Progress", "request": { "method": "GET", "url": "{{base_url}}/api/goals/progress" } },
+    { "name": "Admin - Statistics", "request": { "method": "GET", "url": "{{base_url}}/api/admin/statistics" } }
+  ]
+}
